@@ -29,12 +29,13 @@ def geocode_attraction(
 ):
     queries = [
         f"{name}, {destination}",
-        f"{location}, {destination}"
+        f"{location}, {destination}",
+        f"{location}",
+        f"{name}"
     ]
 
     for query in queries:
         try:
-            logger.info("Geocoding: %s", query)
 
             result = geocode(
                 query,
@@ -55,10 +56,6 @@ def geocode_attraction(
 
                 return coordinates
 
-            logger.warning(
-                "No location found for query: %s",
-                query,
-            )
 
         except Exception:
             logger.exception(
