@@ -180,22 +180,22 @@ The interface supports:
 The application is organized into modular components, separating agent logic, data models, external services, and user interaction.
 
 ```text
-backend/
-└── app/
-    ├── agents/
-    ├── models/
-    ├── services/
-    └── README.md
+
+app/
+  ├── agents/
+  ├── models/
+  ├── services/
+  └── README.md
 ```
 
 Detailed technical documentation is available in the corresponding directories:
 
 | Directory | Description |
 |---|---|
-| [app](backend/app/README.md) | Application architecture, execution flow, and component integration |
-| [agents](backend/app/agents/README.md) | Agent responsibilities, inputs, outputs, and orchestration |
-| [models](backend/app/models/README.md) | Pydantic models, shared state, and data validation |
-| [services](backend/app/services/README.md) | External API integrations, geocoding, routing, image retrieval, and supporting utilities |
+| [app](app/README.md) | Application architecture, execution flow, and component integration |
+| [agents](app/agents/README.md) | Agent responsibilities, inputs, outputs, and orchestration |
+| [models](app/models/README.md) | Pydantic models, shared state, and data validation |
+| [services](app/services/README.md) | External API integrations, geocoding, routing, image retrieval, and supporting utilities |
 
 ## Future Development
 
