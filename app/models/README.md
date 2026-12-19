@@ -34,7 +34,7 @@ The data models will be extended to support transportation options, accommodatio
 
 ## Related Documentation
 
-- [Project overview](../../../README.md)
+- [Project overview](../../README.md)
 - [Application architecture](../README.md)
 - [Agents](../agents/README.md)
 - [Services](../services/README.md)
