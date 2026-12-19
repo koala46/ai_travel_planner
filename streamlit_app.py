@@ -139,7 +139,7 @@ def find_place_image(place_name: str, location: str):
 # --------------------------------------------------
 
 st.set_page_config(
-    page_title="TravelBot",
+    page_title="TravelMind",
     page_icon="✈️",
     layout="wide",
     initial_sidebar_state="expanded",
