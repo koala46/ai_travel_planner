@@ -67,4 +67,4 @@ For detailed implementation information, refer to the documentation within each 
 - [Data models](models/README.md)
 - [Services](services/README.md)
 
-For a general project overview, technology stack, and development roadmap, see the [main project README](../../README.md).
+For a general project overview, technology stack, and development roadmap, see the [main project README](../README.md).
