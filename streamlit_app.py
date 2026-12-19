@@ -230,6 +230,7 @@ def render_sidebar(state: ConversationState):
             else "Not specified"
         )
 
+
         st.markdown("**Trip intensity**")
         st.write(request.trip_intensity.capitalize())
 
@@ -631,31 +632,25 @@ def render_attraction_details(
 
     with st.expander("About this place"):
 
-        image_key = (
-            f"image_{attraction.attraction_id}"
-            f"_{attraction.name}"
+        image_result = find_place_image(
+            attraction.name,
+            attraction.location,
         )
 
-        if st.button("Show photo", key=image_key):
+        if image_result:
 
-            with st.spinner("Searching for photo..."):
+            image_url, source_url = image_result
 
-                st.session_state[image_key] = find_place_image(
-                    attraction.name,
-                    attraction.location,
+            if image_url:
+                st.image(
+                    image_url,
+                    width='stretch',
                 )
 
-        image_result = st.session_state.get(image_key)
-
-    if image_result:
-
-        image_url, source_url = image_result
-
-        if image_url:
-            st.image(image_url, use_container_width=True)
-
-        if source_url:
-            st.caption(f"[Image source]({source_url})")
+            if source_url:
+                st.caption(
+                    f"[Image source]({source_url})"
+                )
 
         # Prefer the longer researched description.
         description = None
