@@ -6,6 +6,8 @@ The application allows users to describe their travel plans in natural language,
 
 The project explores a hybrid approach to AI agent orchestration, combining the flexibility of Large Language Models (LLMs) with traditional algorithms to improve the reliability and practicality of generated travel plans.
 
+Folder images contains screenshots from the application's interface.
+
 ## Key Features
 
 - **Multi-agent architecture** – Specialized agents responsible for understanding user requests, recommending attractions, conducting research, and planning itineraries.
