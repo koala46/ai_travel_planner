@@ -6,6 +6,9 @@ from app.models.trip import (
     TripRequest,
     DestinationRecommendations,
 )
+import logging
+
+logger = logging.getLogger(__name__)
 
 client = OpenAI()
 
@@ -306,6 +309,45 @@ def supplement_recommendations(
 
     return recommendations
 
+def normalize_recommendations(
+    recommendations: DestinationRecommendations,
+) -> DestinationRecommendations:
+
+    unique_attractions = []
+    seen = set()
+
+    for attraction in recommendations.attractions:
+
+        key = (
+            attraction.name.strip().casefold(),
+            (attraction.location or "").strip().casefold(),
+        )
+
+        if key in seen:
+
+            logger.warning(
+                "Removing duplicate attraction: %s",
+                attraction.name,
+            )
+
+            continue
+
+        seen.add(key)
+        unique_attractions.append(attraction)
+
+    updated_attractions = [
+        attraction.model_copy(
+            update={"attraction_id": str(index)}
+        )
+        for index, attraction in enumerate(
+            unique_attractions,
+            start=1,
+        )
+    ]
+
+    return recommendations.model_copy(
+        update={"attractions": updated_attractions}
+    )
 
 # --------------------------------------------------
 # 4. Main entry point called by the Coordinator
@@ -342,6 +384,7 @@ def recommend_destinations(
             f"{len(recommendations.attractions)}. "
             f"Expected at least {minimum}."
         )
+    normalize_recommendations(recommendations)
 
     return recommendations
 
