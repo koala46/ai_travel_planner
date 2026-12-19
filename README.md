@@ -1,136 +1,279 @@
-# TravelBot AI – Intelligent Multi-Agent Trip Planner
+# TravelMind AI – Multi-Agent Travel Planner
 
-TravelBot is an AI-powered travel planning application designed to simplify the process of discovering destinations and organizing trips. It uses a multi-agent architecture to interpret user preferences, recommend attractions, research destinations, and generate personalized day-by-day itineraries.
+TravelMind is an AI-powered travel planning application that combines multi-agent systems, web-based information retrieval, geographic data, and deterministic scheduling algorithms to generate personalized travel itineraries.
 
-The project combines Large Language Models (LLMs), structured data validation, and an interactive map to create a flexible and user-friendly travel planning experience.
+The application allows users to describe their travel plans in natural language, discover attractions tailored to their interests, explore destinations on an interactive map, and generate structured daily travel plans.
 
-## Features
+The project explores a hybrid approach to AI agent orchestration, combining the flexibility of Large Language Models (LLMs) with traditional algorithms to improve the reliability and practicality of generated travel plans.
 
-### 1. Multi-Agent Architecture
+## Key Features
 
-The application uses specialized AI agents coordinated by a central Coordinator:
+- **Multi-agent architecture** – Specialized agents responsible for understanding user requests, recommending attractions, conducting research, and planning itineraries.
+- **Conversational interface** – Natural-language interaction with the application through a Streamlit chat interface.
+- **Personalized recommendations** – Attraction discovery based on destination, travel duration, interests, and individual preferences.
+- **Web-based research** – Retrieval of external information to support attraction recommendations and detailed descriptions.
+- **Geocoding** – Geographic coordinate retrieval for recommended attractions.
+- **Routing and distance estimation** – Calculation of travel distances and durations between attractions using external routing services.
+- **Deterministic itinerary scheduling** – Generation of structured daily schedules using algorithmic planning rather than relying exclusively on LLM-generated schedules.
+- **Adjustable trip intensity** – Support for leisure, medium, and high-intensity travel preferences.
+- **Interactive map** – Geographic visualization of attractions and travel itineraries.
+- **Attraction photography** – Retrieval of destination and attraction images from external image sources.
+- **Structured data validation** – Consistent communication between application components using Pydantic models.
+- **Caching mechanisms** – Reduction of redundant external API requests.
 
-- **Coordinator Agent** – Processes natural-language user requests, extracts relevant travel parameters, validates input, and manages communication between agents.
-- **Destination Agent** – Recommends attractions based on the selected destination, travel preferences, and user interests. It combines web-based research with the model's internal knowledge to provide recommendations.
-- **Itinerary Agent** – Organizes selected attractions into a structured, day-by-day travel itinerary.
+## Multi-Agent Architecture
 
-Agents communicate through structured Pydantic models, ensuring consistent data exchange and validation.
+TravelMind follows a modular architecture in which each agent has a clearly defined responsibility.
 
-### 2. Natural Language Processing
+### Coordinator Agent
 
-Users can describe their travel plans in natural language rather than filling out predefined forms.
+Acts as the central orchestration component of the application.
 
-The application extracts relevant information, including:
-- Destination and travel dates or preferred travel period.
-- Trip duration.
-- Budget and currency.
-- Interests and travel preferences.
-- Additional constraints and transportation preferences.
+- Interprets natural-language user requests.
+- Extracts and validates travel parameters.
+- Manages conversation and trip state.
+- Coordinates communication between specialized agents.
+- Determines which application components are required to process a request.
 
-The extracted information is validated before being passed to the specialized agents.
+### Destination Agent
 
-### 3. Destination Recommendations
+Responsible for discovering and recommending attractions.
 
-The Destination Agent identifies and recommends attractions based on the user's interests and preferences.
+- Searches the web for relevant attractions.
+- Evaluates attractions against user interests and preferences.
+- Selects recommendations appropriate for the trip duration.
+- Supplements search results with LLM knowledge when insufficient recommendations are available.
+- Returns structured attraction recommendations.
 
-Each recommendation includes:
-- Attraction name and location.
-- Geographic coordinates.
-- Category.
-- Description and reason for recommendation.
-- Estimated visiting time and cost.
+### Research Agent
 
-The recommendation process combines external search results with the LLM's internal knowledge to provide a broader selection of attractions.
+Enriches attraction recommendations with additional information required for travel planning.
 
-### 4. Personalized Itinerary Generation
+- Retrieves detailed attraction information.
+- Generates extended attraction descriptions.
+- Supports the preparation of geographic and planning-related data.
+- Provides structured research results for downstream components.
 
-The Itinerary Agent creates a structured travel plan based on the recommended attractions and trip duration.
+### Planning Agent
 
-The generated itinerary:
-- Organizes activities into individual travel days.
-- Includes descriptions and estimated visiting times.
-- Takes user preferences into account.
-- Uses structured output validation to ensure consistency with the requested trip duration.
+Transforms attraction recommendations and research results into structured travel schedules.
 
-### 5. Interactive Map
+Unlike a purely LLM-based itinerary generator, the Planning Agent uses a hybrid approach combining AI-generated planning proposals with deterministic Python algorithms.
 
-The application includes an interactive map displaying recommended attractions and itinerary locations.
+Its responsibilities include:
 
-Users can:
-- Explore recommended attractions geographically.
-- View attraction markers on the map.
-- Select itinerary activities to explore their locations.
-- Access additional information about individual attractions.
+- Organizing attractions into individual travel days.
+- Assigning activity start and end times.
+- Incorporating estimated visit durations.
+- Accounting for travel times between attractions.
+- Including meals and breaks.
+- Respecting the preferred trip intensity.
+- Preventing overlapping activities and duplicate visits.
+- Calculating daily visit and travel time totals.
+- Identifying attractions that cannot be accommodated within the generated schedule.
 
-Geographic coordinates are used to position attractions on the map, with geocoding fallback mechanisms for locations without predefined coordinates.
+## Hybrid AI and Algorithmic Planning
 
-### 6. User Interface
+One of the main architectural principles of TravelMind is the separation of tasks requiring semantic reasoning from tasks requiring mathematical precision.
 
-The application uses Streamlit to provide a conversational interface.
+Large Language Models are used for:
 
-The interface includes:
-- A chat-based interaction with the travel planning agents.
-- A trip overview presenting the main travel information.
-- Attraction recommendations.
-- An expandable day-by-day itinerary.
-- An interactive map integrated into the planning experience.
+- Natural-language understanding.
+- User preference interpretation.
+- Attraction discovery and recommendation.
+- Information extraction and summarization.
+- Qualitative travel planning decisions.
+
+Deterministic algorithms are used for:
+
+- Data validation.
+- Geographic processing.
+- Travel distance and duration calculations.
+- Activity scheduling.
+- Time constraint verification.
+- Itinerary consistency checks.
+
+This approach reduces dependence on LLM-generated numerical calculations and improves the consistency, reliability, and extensibility of the application.
+
+## Application Workflow
+
+The following diagram illustrates the target workflow of the implemented application components.
+
+```text
+                    User
+                      │
+                      ▼
+              Streamlit Interface
+                      │
+                      ▼
+              Coordinator Agent
+                      │
+                      ▼
+                 Trip Request
+                      │
+                      ▼
+              Destination Agent
+                      │
+                      ▼
+          Attraction Recommendations
+                      │
+                      ▼
+               Research Agent
+                      │
+                      ▼
+             Enriched Attractions
+                      │
+                      ▼
+         Geocoding & Routing Services
+                      │
+                      ▼
+                Routing Matrix
+                      │
+                      ▼
+               Planning Agent
+                      │
+                      ▼
+           Deterministic Scheduling
+                      │
+                      ▼
+             Structured Itinerary
+                      │
+                      ▼
+         ┌────────────┴────────────┐
+         ▼                         ▼
+    Daily Schedule           Interactive Map
+```
+
+## User Interface
+
+The application provides a Streamlit-based interface that combines conversational interaction with geographic visualization.
+
+The interface supports:
+
+- Natural-language travel requests.
+- Travel parameter extraction.
+- Attraction recommendations and descriptions.
+- Attraction photographs.
+- Expandable itinerary sections.
+- Interactive geographic markers.
+- Map-based exploration of recommended locations.
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Main programming language |
-| Large Language Models (LLMs) | Natural language understanding, research, and itinerary generation |
+| Python | Core application logic and algorithms |
+| OpenAI API | LLM-powered agents and natural-language processing |
 | Pydantic | Structured data models and validation |
-| Streamlit | User interface |
-| Interactive mapping and geocoding tools | Geographic visualization of attractions |
-| Web search | External destination and attraction research |
+| Streamlit | Interactive user interface |
+| Folium | Interactive geographic visualization |
+| OpenRouteService | Routing, travel distances, and duration estimation |
+| OpenStreetMap | Geographic data and geocoding |
+| Openverse API | Attraction image retrieval |
+| Web Search | External information retrieval |
+| Caching | Optimization of external API requests |
 
-## Project Architecture
+## Project Structure
 
-The application follows a modular, multi-agent architecture. Each agent has a clearly defined responsibility and communicates through structured data models.
-
-The Coordinator manages the overall workflow, while specialized agents handle individual tasks.
+The application is organized into modular components, separating agent logic, data models, external services, and user interaction.
 
 ```text
-                    USER
-                      |
-                      v
-              COORDINATOR AGENT
-                      |
-          +-----------+-----------+
-          |                       |
-          v                       v
-     DESTINATION              ITINERARY
-       AGENT                    AGENT
-          |                       |
-          v                       v
-     Attraction                 Daily
-   Recommendations            Itinerary
-          |                       |
-          +-----------+-----------+
-                      |
-                      v
-               TRAVEL PLAN
-                      |
-          +-----------+-----------+
-          |                       |
-          v                       v
-      STREAMLIT UI          INTERACTIVE MAP
+backend/
+└── app/
+    ├── agents/
+    ├── models/
+    ├── services/
+    └── README.md
 ```
 
-## Future Development / Possible Enhancements
+Detailed technical documentation is available in the corresponding directories:
 
-The project is under active development. Potential improvements include:
+| Directory | Description |
+|---|---|
+| [app](backend/app/README.md) | Application architecture, execution flow, and component integration |
+| [agents](backend/app/agents/README.md) | Agent responsibilities, inputs, outputs, and orchestration |
+| [models](backend/app/models/README.md) | Pydantic models, shared state, and data validation |
+| [services](backend/app/services/README.md) | External API integrations, geocoding, routing, image retrieval, and supporting utilities |
 
-- **Research Agent** – Gathers additional information about recommended attractions and generates detailed descriptions that can be displayed to the user.
-- **Planning Agent** – Incorporating opening hours, travel times, distances, and visit durations to improve itinerary feasibility.
-- **Budget Agent** – Estimating and optimizing travel expenses, including accommodation, transportation, and attraction costs.
-- **Advanced Itinerary Optimization** – Improving activity ordering and minimizing unnecessary travel between locations.
-- **Real-Time Data Integration** – Retrieving up-to-date information about prices, availability, opening hours, and transportation.
-- **Conversational Replanning** – Allowing users to modify their itinerary through follow-up messages without regenerating the entire travel plan.
-- **Persistent Storage** – Saving user preferences, previous trips, and generated itineraries.
-- **Advanced Multi-Agent Orchestration** – Exploring frameworks such as LangGraph to support more complex agent interactions and workflows.
-- **Deployment and Evaluation** – Deploying the application and introducing systematic tests to evaluate recommendation quality and itinerary reliability.
+## Future Development
 
-The project was done with help of ChatGPT.
+TravelMind is under active development. Planned enhancements focus on improving itinerary quality, expanding travel planning capabilities, and increasing system reliability.
+
+### Advanced Itinerary Optimization
+
+- Optimization of attraction ordering.
+- Improved geographic clustering of attractions.
+- Redistribution of activities between travel days.
+- Minimization of unnecessary travel.
+- More comprehensive handling of opening hours and access restrictions.
+- Improved handling of attractions that cannot be accommodated in the initial schedule.
+
+### Conversational Itinerary Modification
+
+- Adding and removing attractions through natural-language requests.
+- Rescheduling individual activities.
+- Recalculating affected travel days without regenerating the entire itinerary.
+- Protecting explicitly requested attractions during optimization.
+- Intelligent insertion and replacement of activities.
+
+### Transportation Planning
+
+- Planning journeys from the user's starting location to the destination.
+- Searching for available flight, train, bus, and car travel options.
+- Comparing transportation costs and travel durations.
+- Incorporating arrival and departure times into itineraries.
+
+### Accommodation Planning
+
+- Searching for hotels and other accommodation options.
+- Evaluating accommodation based on price, location, and user preferences.
+- Selecting accommodation with convenient access to planned attractions.
+- Incorporating accommodation locations into daily routing calculations.
+
+### Budget Agent
+
+- Estimating total trip costs.
+- Combining transportation, accommodation, attraction, and meal expenses.
+- Comparing travel alternatives.
+- Optimizing travel plans according to budget constraints.
+
+### Critic Agent
+
+- Evaluating generated travel plans.
+- Identifying scheduling conflicts and impractical recommendations.
+- Verifying consistency with user preferences.
+- Suggesting improvements before presenting the final itinerary.
+
+### Information Retrieval and Reliability
+
+- Improved attraction image relevance and ranking.
+- More robust external API error handling and rate-limit management.
+- Integration of additional travel data providers.
+- Retrieval-Augmented Generation (RAG) using dedicated travel knowledge sources.
+- Improved source tracking and information verification.
+
+### Application Development
+
+- Persistent storage of trips and user preferences.
+- Enhanced conversation memory.
+- Improved interactive map functionality.
+- Parallel execution of independent agent tasks.
+- Automated testing and agent performance evaluation.
+- Monitoring of API usage, execution time, and operational costs.
+- Application deployment.
+
+## Project Objectives
+
+TravelMind is a portfolio project designed to explore the practical application of:
+
+- Large Language Models and AI agents.
+- Multi-agent system architecture.
+- Hybrid AI and deterministic algorithm design.
+- Agent orchestration and shared state management.
+- External API integration.
+- Information retrieval and structured data extraction.
+- Geographic data processing.
+- Scheduling and optimization algorithms.
+- Interactive application development.
+
+The long-term objective is to develop an intelligent travel planning system capable of managing the entire travel planning process, from destination discovery and transportation selection to accommodation, budgeting, and personalized itinerary generation.
