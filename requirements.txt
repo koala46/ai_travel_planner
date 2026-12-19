@@ -1,0 +1,26 @@
+# AI and LLM integration
+openai
+
+# Data models and validation
+pydantic
+
+# Environment configuration
+python-dotenv
+
+# User interface
+streamlit
+
+# Interactive maps
+folium
+streamlit-folium
+
+# HTTP requests and external APIs
+requests
+
+# Routing and geographic processing
+openrouteservice
+geopy
+
+# Numerical calculations and itinerary optimization
+numpy
+pandas
