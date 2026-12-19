@@ -486,7 +486,7 @@ For more information, see the [Services documentation](../services/README.md).
 
 ## Related Documentation
 
-- [Project overview](../../../README.md)
+- [Project overview](../../README.md)
 - [Application architecture](../README.md)
 - [Data models](../models/README.md)
 - [External services](../services/README.md)
