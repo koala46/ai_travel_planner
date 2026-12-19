@@ -9,6 +9,7 @@ from app.models.attraction import (
 from app.models.planning import PlannedItinerary
 from app.models.budget import BudgetAnalysis
 from app.models.itinerary import TripItinerary
+from app.models.planning import TravelMatrix
 
 # --------------------------------------------------
 # 1. USER REQUESTS
@@ -26,7 +27,10 @@ class TripRequest(BaseModel):
 
     start_date: Date | None = None
     end_date: Date | None = None
-    travel_period: str | None = None
+    travel_period: str | None = Field(
+        default=None,
+        description="Additional information about travel period, e.g winter or may"
+    )
 
     duration_days: int | None = Field(default=None, gt=0)
 
@@ -64,13 +68,34 @@ class TripRequest(BaseModel):
     budget_scope: Literal[
         "per_person", "total"
     ] = "total"
+    destination_scope: Literal[
+        "city",
+        "region",
+        "country",
+        "multiple_cities",
+    ] | None = None
 
-
+    
     @model_validator(mode="after")
-    def validate_dates(self):
-        if self.start_date and self.end_date:
+    def validate_travel_dates(self):
+
+        if self.start_date is not None and self.end_date is not None:
+
             if self.end_date < self.start_date:
-                raise ValueError("End date cannot precede start date")
+                raise ValueError(
+                    "End date cannot be earlier than start date."
+                )
+
+            self.duration_days = (
+                self.end_date - self.start_date
+            ).days + 1
+
+        if self.duration_days is not None:
+            if self.duration_days <= 0:
+                raise ValueError(
+                    "Trip duration must be positive."
+                )
+
         return self
 
 
@@ -82,6 +107,8 @@ class TripState(BaseModel):
     ) = None
 
     research_results: ResearchResults | None = None
+
+    travel_matrix: TravelMatrix | None = None
 
     planned_itinerary: PlannedItinerary | None = None
 
